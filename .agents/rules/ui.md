@@ -1,1 +1,0 @@
-All card background colors must be pink.
