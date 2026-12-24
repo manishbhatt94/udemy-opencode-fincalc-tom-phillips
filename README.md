@@ -10,3 +10,12 @@ authored by
 > [github.com/tomphill/fincalc](https://github.com/tomphill/fincalc)
 
 ---
+
+## Reference Resources
+
+1. [OpenCode Documentation](https://opencode.ai/docs/)
+2. [https://agentskills.io/](https://agentskills.io/home) \
+   Good overview of what Agent Skills are and how to write them.
+3. [skills.sh](https://www.skills.sh/)
+   Vercel hosted repository of popular open source skills, with search, install
+   counts, etc.
