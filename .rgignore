@@ -1,0 +1,10 @@
+# Files that need to be tracked by Git, but don't need to be read by Coding
+# Agents (opencode, etc.)
+
+# Excluding such files using .rgignore file (with gitignore like syntax) so that
+# RipGrep ignores them, and Coding Agents using RipGrep don't find them when
+# grepping the codebase.
+
+
+# prompts for coding agent
+prompts/
