@@ -1,0 +1,63 @@
+# ==========================================
+# Next.js 16 & Build Outputs
+# ==========================================
+.next/
+out/
+build/
+dist/
+.turbo/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# ==========================================
+# Dependencies & Package Managers
+# ==========================================
+node_modules/
+.pnp
+.pnp.js
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+
+# ==========================================
+# AI Coding Agents (OpenCode, Claude, Continue)
+# ==========================================
+# Agent config & state directories
+.agents/
+.opencode/
+.claude/
+.continue/
+.mcp.json
+opencode.jsonc
+
+# Agent instruction & rule files (keep exact formatting/prompts intact)
+AGENTS.md
+CLAUDE.md
+.continuerules
+
+# ==========================================
+# Testing, Coverage & Logs
+# ==========================================
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+*.log
+
+# ==========================================
+# Public & Static Assets
+# ==========================================
+public/
+*.min.js
+*.min.css
+
+# ==========================================
+# Environment & Ignore Files
+# ==========================================
+.env*
+.gitignore
+.gitattributes
+.prettierignore
+.eslintignore
