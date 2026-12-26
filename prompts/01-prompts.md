@@ -15,7 +15,7 @@ Create a new next js project in the current directory using npx
 
 ```text
 [prompt 1 / Build agent]:
-Create a landing page on the [app/page.tsx] highlighting the features of this
+Create a landing page in the [app/page.tsx] highlighting the features of this
 site. This site is for a simple online service called "FinCalc". Specifically
 this site contains 2 financial calculators, viz. a mortgage repayment calculator
 and a compound interest calculator. DO NOT build the calculators just yet, just

@@ -1,69 +1,204 @@
-import Image from "next/image";
+import {
+  ArrowRightIcon,
+  CalculatorIcon,
+  CheckIcon,
+  HouseIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  TrendingUpIcon,
+  ZapIcon,
+} from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+
+const features = [
+  {
+    title: "Mortgage Repayment Calculator",
+    description: "See what a home loan really costs before you commit.",
+    icon: HouseIcon,
+    points: [
+      "Estimate your monthly repayment from loan amount, interest rate, and term",
+      "Understand the split between principal and total interest paid",
+      "Test how different rates and loan terms change your budget",
+    ],
+  },
+  {
+    title: "Compound Interest Calculator",
+    description: "Watch your savings grow over time with compounding.",
+    icon: TrendingUpIcon,
+    points: [
+      "Project a balance from your starting amount, rate, and time horizon",
+      "Adjust compounding frequency to compare growth scenarios",
+      "See how much of your final balance is interest earned",
+    ],
+  },
+];
+
+const benefits = [
+  {
+    title: "Instant results",
+    description: "Enter your numbers and get clear figures right away — no waiting.",
+    icon: ZapIcon,
+  },
+  {
+    title: "Easy to understand",
+    description: "Straightforward inputs and breakdowns, with no jargon in the way.",
+    icon: SparklesIcon,
+  },
+  {
+    title: "Free and private",
+    description: "No account, no sign-up, and no personal details required to calculate.",
+    icon: ShieldCheckIcon,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="flex flex-1 flex-col">
+      <header className="bg-background">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-2">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <CalculatorIcon className="size-5" />
+            </span>
+            <span className="text-lg font-semibold tracking-tight">FinCalc</span>
+          </div>
+          <Badge variant="secondary">2 free calculators</Badge>
+        </div>
+        <Separator />
+      </header>
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-24 px-6 py-16 sm:py-24">
+        <section className="flex flex-col items-center gap-6 text-center">
+          <Badge variant="outline">
+            <SparklesIcon />
+            Simple online financial tools
+          </Badge>
+          <h1 className="max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
+            Make confident money decisions with FinCalc
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-2xl text-balance text-lg text-muted-foreground">
+            Two essential financial calculators in one clean, no-signup toolkit.
+            Estimate your mortgage repayments and see how compound interest
+            grows your savings — all in a few seconds.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={<a href="#calculators" />}
+            >
+              Explore the calculators
+              <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              nativeButton={false}
+              render={<a href="#why-fincalc" />}
+            >
+              Why FinCalc
+            </Button>
+          </div>
+        </section>
+
+        <section id="calculators" className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <Badge variant="outline" className="w-fit">
+              Features
+            </Badge>
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Two calculators for everyday decisions
+            </h2>
+            <p className="max-w-2xl text-muted-foreground">
+              Whether you are planning a home purchase or building long-term
+              savings, FinCalc gives you the numbers you need in one place.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {features.map((feature) => (
+              <Card key={feature.title}>
+                <CardHeader>
+                  <CardAction>
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+                      <feature.icon className="size-5" />
+                    </span>
+                  </CardAction>
+                  <CardTitle>{feature.title}</CardTitle>
+                  <CardDescription>{feature.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="flex flex-col gap-2 text-sm">
+                    {feature.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter className="justify-between">
+                  <Badge variant="secondary">Coming soon</Badge>
+                  <span className="text-sm text-muted-foreground">
+                    No sign-up required
+                  </span>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section id="why-fincalc" className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <Badge variant="outline" className="w-fit">
+              Why FinCalc
+            </Badge>
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Built to be quick, clear, and free
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {benefits.map((benefit) => (
+              <Card key={benefit.title}>
+                <CardHeader>
+                  <CardAction>
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
+                      <benefit.icon className="size-5" />
+                    </span>
+                  </CardAction>
+                  <CardTitle>{benefit.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">
+                    {benefit.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <footer className="bg-background">
+        <Separator />
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-6 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <span>FinCalc — simple online financial calculators.</span>
+          <span>Made for everyday money decisions.</span>
+        </div>
+      </footer>
     </div>
   );
 }
