@@ -40,13 +40,13 @@ const features = [
   {
     title: "Compound Interest Calculator",
     description: "Watch your savings grow over time with compounding.",
-    href: null,
-    cta: "Coming soon",
-    status: "coming-soon" as const,
+    href: "/compound-interest-calculator",
+    cta: "Open calculator",
+    status: "available" as const,
     icon: TrendingUpIcon,
     points: [
       "Project a balance from your starting amount, rate, and time horizon",
-      "Adjust compounding frequency to compare growth scenarios",
+      "Add monthly contributions and adjust compounding frequency",
       "See how much of your final balance is interest earned",
     ],
   },
