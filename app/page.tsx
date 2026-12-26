@@ -8,6 +8,7 @@ import {
   TrendingUpIcon,
   ZapIcon,
 } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,18 +25,24 @@ import { Separator } from "@/components/ui/separator";
 
 const features = [
   {
-    title: "Mortgage Repayment Calculator",
-    description: "See what a home loan really costs before you commit.",
+    title: "Home Loan EMI Calculator",
+    description: "See what an Indian home loan really costs before you commit.",
+    href: "/mortgage-repayments-calculator",
+    cta: "Open calculator",
+    status: "available" as const,
     icon: HouseIcon,
     points: [
-      "Estimate your monthly repayment from loan amount, interest rate, and term",
-      "Understand the split between principal and total interest paid",
-      "Test how different rates and loan terms change your budget",
+      "Estimate your monthly EMI from property price, down payment, rate, and tenure",
+      "Understand the split between principal and total interest payable",
+      "See a year-wise or month-wise amortization schedule",
     ],
   },
   {
     title: "Compound Interest Calculator",
     description: "Watch your savings grow over time with compounding.",
+    href: null,
+    cta: "Coming soon",
+    status: "coming-soon" as const,
     icon: TrendingUpIcon,
     points: [
       "Project a balance from your starting amount, rate, and time horizon",
@@ -48,17 +55,20 @@ const features = [
 const benefits = [
   {
     title: "Instant results",
-    description: "Enter your numbers and get clear figures right away — no waiting.",
+    description:
+      "Enter your numbers and get clear figures right away — no waiting.",
     icon: ZapIcon,
   },
   {
     title: "Easy to understand",
-    description: "Straightforward inputs and breakdowns, with no jargon in the way.",
+    description:
+      "Straightforward inputs and breakdowns, with no jargon in the way.",
     icon: SparklesIcon,
   },
   {
     title: "Free and private",
-    description: "No account, no sign-up, and no personal details required to calculate.",
+    description:
+      "No account, no sign-up, and no personal details required to calculate.",
     icon: ShieldCheckIcon,
   },
 ];
@@ -72,7 +82,9 @@ export default function Home() {
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <CalculatorIcon className="size-5" />
             </span>
-            <span className="text-lg font-semibold tracking-tight">FinCalc</span>
+            <span className="text-lg font-semibold tracking-tight">
+              FinCalc
+            </span>
           </div>
           <Badge variant="secondary">2 free calculators</Badge>
         </div>
@@ -97,9 +109,9 @@ export default function Home() {
             <Button
               size="lg"
               nativeButton={false}
-              render={<a href="#calculators" />}
+              render={<Link href="/mortgage-repayments-calculator" />}
             >
-              Explore the calculators
+              Calculate home loan EMI
               <ArrowRightIcon data-icon="inline-end" />
             </Button>
             <Button
@@ -150,10 +162,27 @@ export default function Home() {
                   </ul>
                 </CardContent>
                 <CardFooter className="justify-between">
-                  <Badge variant="secondary">Coming soon</Badge>
-                  <span className="text-sm text-muted-foreground">
-                    No sign-up required
-                  </span>
+                  {feature.status === "available" ? (
+                    <>
+                      <Badge variant="secondary">Free</Badge>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        nativeButton={false}
+                        render={<Link href={feature.href!} />}
+                      >
+                        {feature.cta}
+                        <ArrowRightIcon data-icon="inline-end" />
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Badge variant="secondary">Coming soon</Badge>
+                      <span className="text-sm text-muted-foreground">
+                        No sign-up required
+                      </span>
+                    </>
+                  )}
                 </CardFooter>
               </Card>
             ))}

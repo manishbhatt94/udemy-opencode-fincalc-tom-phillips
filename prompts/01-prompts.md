@@ -44,3 +44,14 @@ Create a new page at /test with an example card
 /create-rule ui.md ALL components in this app should use shadcn ui components. NO custom components should be created. If there is currently no suitable shadcn ui component installed in this app, check the shadcn ui registry for an appropriate component to install.
 ```
 </details>
+
+
+<details>
+<summary>#5. Build Mortgage Repayments Calculator page</summary>
+
+```text
+[prompt 1 / Plan agent]:
+We need a new page at /mortgage-repayments-calculator path and we need to build a mortgage repayments calculator feature on this page.
+
+```
+</details>
