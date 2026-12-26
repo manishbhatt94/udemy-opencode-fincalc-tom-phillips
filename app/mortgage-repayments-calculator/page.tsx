@@ -31,9 +31,13 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
+  OutstandingBalanceChart,
+  PaymentBreakupChart,
+  YearlyPaymentsChart,
+} from "@/components/mortgage/payment-charts";
+import {
   calculateMortgage,
   formatInr,
-  formatPercent,
   validateMortgageInputs,
   type MortgageInputErrors,
   type MortgageInputs,
@@ -119,10 +123,13 @@ export default function MortgageRepaymentsCalculatorPage() {
   });
   const [errors, setErrors] = React.useState<MortgageInputErrors>({});
   const [result, setResult] = React.useState<MortgageResult>(() =>
-    calculateMortgage(DEFAULT_INPUTS)
+    calculateMortgage(DEFAULT_INPUTS),
   );
   const [scheduleView, setScheduleView] = React.useState<"yearly" | "monthly">(
-    "yearly"
+    "yearly",
+  );
+  const [chartView, setChartView] = React.useState<"payments" | "balance">(
+    "payments",
   );
 
   function handleChange(key: FieldKey, value: string) {
@@ -211,9 +218,9 @@ export default function MortgageRepaymentsCalculatorPage() {
             Mortgage / Home Loan EMI Calculator
           </h1>
           <p className="max-w-2xl text-muted-foreground">
-            Estimate your monthly EMI, total interest, and repayment schedule for
-            an Indian home loan. Adjust the down payment to see how it changes
-            the loan amount you need to borrow.
+            Estimate your monthly EMI, total interest, and repayment schedule
+            for an Indian home loan. Adjust the down payment to see how it
+            changes the loan amount you need to borrow.
           </p>
         </div>
 
@@ -257,7 +264,9 @@ export default function MortgageRepaymentsCalculatorPage() {
                           }
                           aria-invalid={Boolean(error)}
                           aria-describedby={
-                            error ? `${descriptionId} ${errorId}` : descriptionId
+                            error
+                              ? `${descriptionId} ${errorId}`
+                              : descriptionId
                           }
                           className={
                             field.suffix === "inr"
@@ -318,7 +327,8 @@ export default function MortgageRepaymentsCalculatorPage() {
                 </Button>
 
                 <p className="text-xs text-muted-foreground">
-                  Results update only when you click <strong>Calculate EMI</strong>.
+                  Results update only when you click{" "}
+                  <strong>Calculate EMI</strong>.
                 </p>
               </form>
             </CardContent>
@@ -335,7 +345,8 @@ export default function MortgageRepaymentsCalculatorPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Fixed monthly instalment based on a reducing-balance home loan.
+                    Fixed monthly instalment based on a reducing-balance home
+                    loan.
                   </p>
                 </CardContent>
               </Card>
@@ -375,55 +386,8 @@ export default function MortgageRepaymentsCalculatorPage() {
                     {formatInr(result.totalPayment)}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border p-3">
-                      <div className="flex items-center justify-between gap-3 text-sm">
-                        <span className="flex items-center gap-2 text-muted-foreground">
-                          <span className="size-2 rounded-full bg-primary" />
-                          Principal
-                        </span>
-                        <span className="font-medium">
-                          {formatPercent(result.principalPercent)}
-                        </span>
-                      </div>
-                      <p className="mt-2 text-base font-medium">
-                        {formatInr(result.loanAmount)}
-                      </p>
-                    </div>
-                    <div className="rounded-lg border p-3">
-                      <div className="flex items-center justify-between gap-3 text-sm">
-                        <span className="flex items-center gap-2 text-muted-foreground">
-                          <span className="size-2 rounded-full bg-chart-2" />
-                          Interest
-                        </span>
-                        <span className="font-medium">
-                          {formatPercent(result.interestPercent)}
-                        </span>
-                      </div>
-                      <p className="mt-2 text-base font-medium">
-                        {formatInr(result.totalInterest)}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <div className="flex h-3 w-full overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full bg-primary"
-                        style={{ width: `${result.principalPercent}%` }}
-                        aria-hidden="true"
-                      />
-                      <div
-                        className="h-full bg-chart-2"
-                        style={{ width: `${result.interestPercent}%` }}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      Principal vs interest breakup of the total amount payable.
-                    </p>
-                  </div>
+                <CardContent>
+                  <PaymentBreakupChart result={result} />
                 </CardContent>
               </Card>
             </div>
@@ -435,8 +399,8 @@ export default function MortgageRepaymentsCalculatorPage() {
             <div className="flex flex-col gap-1">
               <CardTitle>Amortization schedule</CardTitle>
               <CardDescription>
-                See how your EMI is split between principal and interest over the
-                loan tenure.
+                See how your EMI is split between principal and interest over
+                the loan tenure.
               </CardDescription>
             </div>
             <Tabs
@@ -451,47 +415,100 @@ export default function MortgageRepaymentsCalculatorPage() {
               </TabsList>
             </Tabs>
           </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="rounded-lg border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-[90px]">
-                      {scheduleView === "yearly" ? "Year" : "Month"}
-                    </TableHead>
-                    <TableHead className="text-right">Opening Balance</TableHead>
-                    <TableHead className="text-right">EMI Paid</TableHead>
-                    <TableHead className="text-right">Principal Paid</TableHead>
-                    <TableHead className="text-right">Interest Paid</TableHead>
-                    <TableHead className="text-right">Closing Balance</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {scheduleRows.map((row) => (
-                    <TableRow key={`${scheduleView}-${row.period}`}>
-                      <TableCell className="font-medium">
-                        {row.period}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatInr(row.openingBalance)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatInr(row.emiPaid)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatInr(row.principalPaid)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatInr(row.interestPaid)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatInr(row.closingBalance)}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+          <CardContent className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-medium">
+                    {chartView === "payments"
+                      ? "Year-wise principal vs interest"
+                      : "Outstanding loan balance"}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {chartView === "payments"
+                      ? "Early EMIs go mostly toward interest; principal grows each year."
+                      : "See how your remaining loan balance reduces over the tenure."}
+                  </p>
+                </div>
+                <Tabs
+                  value={chartView}
+                  onValueChange={(value) =>
+                    setChartView(value as "payments" | "balance")
+                  }
+                >
+                  <TabsList>
+                    <TabsTrigger value="payments">Payment split</TabsTrigger>
+                    <TabsTrigger value="balance">Loan balance</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
+              {chartView === "payments" ? (
+                <YearlyPaymentsChart result={result} />
+              ) : (
+                <OutstandingBalanceChart result={result} />
+              )}
+              <p className="text-xs text-muted-foreground">
+                Both charts show year-wise data. Use the schedule toggle above
+                for month-wise table detail.
+              </p>
             </div>
+
+            <div className="flex flex-col gap-2">
+              <p className="text-sm font-medium">
+                {scheduleView === "yearly"
+                  ? "Yearly breakdown"
+                  : "Monthly breakdown"}
+              </p>
+              <div className="max-h-[420px] overflow-auto rounded-lg border [&_[data-slot=table-container]]:overflow-visible">
+                <Table>
+                  <TableHeader className="sticky top-0 z-10 bg-card">
+                    <TableRow>
+                      <TableHead className="w-[90px]">
+                        {scheduleView === "yearly" ? "Year" : "Month"}
+                      </TableHead>
+                      <TableHead className="text-right">
+                        Opening Balance
+                      </TableHead>
+                      <TableHead className="text-right">EMI Paid</TableHead>
+                      <TableHead className="text-right">
+                        Principal Paid
+                      </TableHead>
+                      <TableHead className="text-right">
+                        Interest Paid
+                      </TableHead>
+                      <TableHead className="text-right">
+                        Closing Balance
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {scheduleRows.map((row) => (
+                      <TableRow key={`${scheduleView}-${row.period}`}>
+                        <TableCell className="font-medium">
+                          {row.period}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatInr(row.openingBalance)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatInr(row.emiPaid)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatInr(row.principalPaid)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatInr(row.interestPaid)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {formatInr(row.closingBalance)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+
             <p className="text-xs text-muted-foreground">
               Note: This is an estimate based on a reducing-balance EMI
               calculation. Actual loan terms may vary and may include processing

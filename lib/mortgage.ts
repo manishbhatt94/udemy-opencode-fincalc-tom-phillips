@@ -26,12 +26,10 @@ export type MortgageResult = {
   yearlySchedule: AmortizationRow[];
 };
 
-export type MortgageInputErrors = Partial<
-  Record<keyof MortgageInputs, string>
->;
+export type MortgageInputErrors = Partial<Record<keyof MortgageInputs, string>>;
 
 export function validateMortgageInputs(
-  inputs: MortgageInputs
+  inputs: MortgageInputs,
 ): MortgageInputErrors {
   const errors: MortgageInputErrors = {};
 
@@ -90,8 +88,7 @@ export function calculateMortgage(inputs: MortgageInputs): MortgageResult {
 
   for (let month = 1; month <= totalMonths; month++) {
     const openingBalance = balance;
-    const interestPaid =
-      monthlyRate === 0 ? 0 : openingBalance * monthlyRate;
+    const interestPaid = monthlyRate === 0 ? 0 : openingBalance * monthlyRate;
     const isLast = month === totalMonths;
     const principalPaid = isLast
       ? openingBalance
@@ -124,7 +121,10 @@ export function calculateMortgage(inputs: MortgageInputs): MortgageResult {
     const openingBalance = slice[0]?.openingBalance ?? 0;
     const closingBalance = slice[slice.length - 1]?.closingBalance ?? 0;
     const emiPaid = slice.reduce((sum, row) => sum + row.emiPaid, 0);
-    const principalPaid = slice.reduce((sum, row) => sum + row.principalPaid, 0);
+    const principalPaid = slice.reduce(
+      (sum, row) => sum + row.principalPaid,
+      0,
+    );
     const interestPaid = slice.reduce((sum, row) => sum + row.interestPaid, 0);
 
     yearlySchedule.push({
@@ -181,4 +181,24 @@ export function formatInrPrecise(value: number) {
 
 export function formatPercent(value: number) {
   return `${value.toFixed(2)}%`;
+}
+
+export function formatInrCompact(value: number) {
+  if (!Number.isFinite(value)) return "₹0";
+  const abs = Math.abs(value);
+  const sign = value < 0 ? "-" : "";
+
+  if (abs >= 1_00_00_000) {
+    const crores = abs / 1_00_00_000;
+    return `${sign}₹${Number(crores.toFixed(crores >= 10 ? 0 : 1))}Cr`;
+  }
+  if (abs >= 1_00_000) {
+    const lakhs = abs / 1_00_000;
+    return `${sign}₹${Number(lakhs.toFixed(lakhs >= 10 ? 0 : 1))}L`;
+  }
+  if (abs >= 1_000) {
+    const thousands = abs / 1_000;
+    return `${sign}₹${Number(thousands.toFixed(thousands >= 10 ? 0 : 1))}K`;
+  }
+  return `${sign}₹${Math.round(abs)}`;
 }
